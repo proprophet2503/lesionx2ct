@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "LesionX2CT: Lesion-Aware Diffusion for 3D CT Reconstruction from Chest X-rays and Tuberculosis Lesion Segmentation"
+authors:
+  - family-names: Mboe
+    given-names: Jeremy Mattathias
+    affiliation: "Department of Informatics Engineering, Institut Teknologi Sepuluh Nopember"
+  - family-names: Banun
+    given-names: Syahri
+    affiliation: "Department of Informatics Engineering, Institut Teknologi Sepuluh Nopember"
+  - family-names: Alifian
+    given-names: Mochammad Henry
+    affiliation: "Department of Informatics Engineering, Institut Teknologi Sepuluh Nopember"
+  - family-names: Irjayanto
+    given-names: Kayla Riza Putri
+    affiliation: "Department of Informatics Engineering, Institut Teknologi Sepuluh Nopember"
+license: MIT
+repository-code: "https://github.com/proprophet2503/lesionx2ct"
+date-released: "2026-12-09"
+keywords:
+  - CT reconstruction
+  - latent diffusion
+  - chest X-ray
+  - tuberculosis
+  - lesion segmentation
+  - cavity detection

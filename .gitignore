@@ -1,0 +1,23 @@
+# environments, upstream clone and downloaded weights (created by scripts/setup_env.sh)
+/.venv/
+/third_party/
+/weights/
+
+# data, runs and outputs: never commit CT data, masks, DRRs, splits or checkpoints
+/data/
+/runs/
+/outputs/
+/smoke_runs/
+*.nii
+*.nii.gz
+*.h5
+*.npy
+*.pt
+*.ckpt
+*.pkl
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+/build/

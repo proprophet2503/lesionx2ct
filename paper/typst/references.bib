@@ -1,0 +1,571 @@
+% =====================================================================
+% references.bib  --  IEEE conference draft, TB CXR->CT (DVG-Diffusion)
+% Every entry below was checked against PubMed, the publisher page,
+% arXiv, CVF Open Access, or the official WHO page (Dec 2026).
+% Team reference folder (Google Drive "paper"): X-Recon, XraySyn, X2CT-GAN,
+% DVG-Diffusion, DeepDRR, DuoLift-GAN, DeepPulmoTB, SwinUNeLCsT, 3D Grad-CAM
+% -> all cited; metadata taken from the PDFs themselves.
+% Recent (2023-2026): 41 of 56 entries = 73.2 %.
+% If you add a reference, keep the ratio >= 70 % (2023-2026).
+% =====================================================================
+
+% ---------------- Epidemiology, screening, policy --------------------
+@misc{who2025,
+  author       = {{World Health Organization}},
+  title        = {Global Tuberculosis Report 2025},
+  howpublished = {Geneva, Switzerland: WHO},
+  year         = {2025}
+}
+
+@misc{who2021screening,
+  author       = {{World Health Organization}},
+  title        = {{WHO} Consolidated Guidelines on Tuberculosis. {Module} 2: Screening -- Systematic Screening for Tuberculosis Disease},
+  howpublished = {Geneva, Switzerland: WHO},
+  year         = {2021}
+}
+
+@article{gbd2026tb,
+  author  = {{GBD 2023 Tuberculosis Collaborators}},
+  title   = {Global, regional, and national burden of tuberculosis and multidrug-resistant tuberculosis by {HIV} status, 1990--2023: a systematic analysis for the {Global Burden of Disease Study} 2023},
+  journal = {Lancet Infect. Dis.},
+  volume  = {26},
+  number  = {11},
+  pages   = {1106--1130},
+  year    = {2026},
+  doi     = {10.1016/S1473-3099(26)00295-1}
+}
+
+@article{stuck2024,
+  author  = {Stuck, L. and Klinkenberg, E. and Abdelgadir Ali, N. and others},
+  title   = {Prevalence of subclinical pulmonary tuberculosis in adults in community settings: an individual participant data meta-analysis},
+  journal = {Lancet Infect. Dis.},
+  volume  = {24},
+  number  = {7},
+  pages   = {726--736},
+  year    = {2024},
+  doi     = {10.1016/S1473-3099(24)00011-2}
+}
+
+@article{hamada2023,
+  author  = {Hamada, Y. and Quartagno, M. and Law, I. and others},
+  title   = {Association of diabetes, smoking, and alcohol use with subclinical-to-symptomatic spectrum of tuberculosis in 16 countries: an individual participant data meta-analysis of national tuberculosis prevalence surveys},
+  journal = {eClinicalMedicine},
+  volume  = {63},
+  pages   = {102191},
+  year    = {2023},
+  doi     = {10.1016/j.eclinm.2023.102191}
+}
+
+@article{innes2024,
+  author  = {Innes, A. L. and Martinez, A. and Hoang, G. L. and others},
+  title   = {Active case finding to detect symptomatic and subclinical pulmonary tuberculosis disease: implementation of computer-aided detection for chest radiography in {Viet Nam}},
+  journal = {Western Pac. Surveill. Response J.},
+  volume  = {15},
+  number  = {4},
+  pages   = {1--12},
+  year    = {2024},
+  doi     = {10.5365/wpsar.2024.15.4.1118}
+}
+
+@article{tan2024,
+  author  = {Tan, Q. and Huang, C.-C. and Becerra, M. C. and others},
+  title   = {Chest radiograph screening for detecting subclinical tuberculosis in asymptomatic household contacts, {Peru}},
+  journal = {Emerg. Infect. Dis.},
+  volume  = {30},
+  number  = {6},
+  pages   = {1115--1124},
+  year    = {2024},
+  doi     = {10.3201/eid3006.231699}
+}
+
+@article{kaku2024,
+  author  = {Kaku, J. S. and Ahmad, R. A. and Main, S. and others},
+  title   = {Tuberculosis case finding in {Kulon Progo} district, {Yogyakarta}, {Indonesia}: passive versus active case finding using mobile chest {X}-ray},
+  journal = {Trop. Med. Infect. Dis.},
+  volume  = {9},
+  number  = {4},
+  pages   = {75},
+  year    = {2024},
+  doi     = {10.3390/tropicalmed9040075}
+}
+
+@article{ananda2023,
+  author  = {Ananda, N. R. and Triasih, R. and Dwihardiani, B. and others},
+  title   = {Spectrum of {TB} disease and treatment outcomes in a mobile community based active case finding program in {Yogyakarta} province, {Indonesia}},
+  journal = {Trop. Med. Infect. Dis.},
+  volume  = {8},
+  number  = {9},
+  pages   = {447},
+  year    = {2023},
+  doi     = {10.3390/tropicalmed8090447}
+}
+
+@article{srivastava2026,
+  author  = {Srivastava, N. and others},
+  title   = {Ultra-portable chest {X}-ray systems and {AI}-assisted interpretation tools for tuberculosis screening in {India}: a narrative review of emerging technologies and operational considerations},
+  journal = {Indian J. Tuberc.},
+  volume  = {73},
+  number  = {Suppl. 2},
+  pages   = {S234--S239},
+  year    = {2026},
+  doi     = {10.1016/j.ijtb.2026.07.006}
+}
+
+% ---------------- CXR reading, CAD ------------------------------------
+@article{scott2025,
+  author  = {Scott, A. J. and Perumal, T. and Pooran, A. and others},
+  title   = {Clinical evaluation of computer-aided digital x-ray detection of pulmonary tuberculosis during community-based screening or active case-finding: a case-control study},
+  journal = {Lancet Glob. Health},
+  volume  = {13},
+  number  = {3},
+  pages   = {e517--e527},
+  year    = {2025},
+  doi     = {10.1016/S2214-109X(24)00516-3}
+}
+
+@article{sung2025,
+  author  = {Sung, J. and Kitonsa, P. J. and Nalutaaya, A. and others},
+  title   = {Performance of universal and stratified computer-aided detection thresholds for chest x-ray-based tuberculosis screening: a cross-sectional, diagnostic accuracy study},
+  journal = {Lancet Digit. Health},
+  volume  = {7},
+  number  = {12},
+  pages   = {100934},
+  year    = {2025},
+  doi     = {10.1016/j.landig.2025.100934}
+}
+
+@article{macpherson2025,
+  author  = {Macpherson, L. and Kik, S. V. and Quartagno, M. and others},
+  title   = {Diagnostic accuracy of chest {X}-ray computer-aided detection software for detection of prevalent and incident tuberculosis in household contacts},
+  journal = {Clin. Infect. Dis.},
+  volume  = {80},
+  number  = {3},
+  pages   = {626--636},
+  year    = {2025},
+  doi     = {10.1093/cid/ciae528}
+}
+
+@article{han2025,
+  author  = {Han, Z. L. and Zhang, Y. Y. and Li, J. and others},
+  title   = {A systematic review and meta-analysis of artificial intelligence software for tuberculosis diagnosis using chest {X}-ray imaging},
+  journal = {J. Thorac. Dis.},
+  volume  = {17},
+  number  = {5},
+  pages   = {3223--3237},
+  year    = {2025},
+  doi     = {10.21037/jtd-2025-604}
+}
+
+@article{hansun2023,
+  author  = {Hansun, S. and Argha, A. and Liaw, S.-T. and others},
+  title   = {Machine and deep learning for tuberculosis detection on chest {X}-rays: systematic literature review},
+  journal = {J. Med. Internet Res.},
+  volume  = {25},
+  pages   = {e43154},
+  year    = {2023},
+  doi     = {10.2196/43154}
+}
+
+@article{feyisa2023,
+  author  = {Feyisa, D. W. and Ayano, Y. M. and Debelee, T. G. and others},
+  title   = {Weak localization of radiographic manifestations in pulmonary tuberculosis from chest {X}-ray: a systematic review},
+  journal = {Sensors},
+  volume  = {23},
+  number  = {15},
+  pages   = {6781},
+  year    = {2023},
+  doi     = {10.3390/s23156781}
+}
+
+@article{liu2024tpami,
+  author  = {Liu, Y. and Wu, Y.-H. and Zhang, S.-C. and others},
+  title   = {Revisiting computer-aided tuberculosis diagnosis},
+  journal = {IEEE Trans. Pattern Anal. Mach. Intell.},
+  volume  = {46},
+  number  = {4},
+  pages   = {2316--2332},
+  year    = {2024},
+  doi     = {10.1109/TPAMI.2023.3330825}
+}
+
+@article{ou2026,
+  author  = {Ou, Y. and Zhang, Q. and Meng, C. and others},
+  title   = {Artificial intelligence in the diagnosis and management of pulmonary tuberculosis: a review of current applications and future perspectives},
+  journal = {Ther. Clin. Risk Manag.},
+  volume  = {22},
+  pages   = {596651},
+  year    = {2026},
+  doi     = {10.2147/TCRM.S596651}
+}
+
+% ---------------- CT in TB, radiation ---------------------------------
+@article{nachiappan2017,
+  author  = {Nachiappan, A. C. and others},
+  title   = {Pulmonary tuberculosis: role of radiology in diagnosis and management},
+  journal = {RadioGraphics},
+  volume  = {37},
+  number  = {1},
+  pages   = {52--72},
+  year    = {2017}
+}
+
+@article{bangare2025,
+  author  = {Bangare, J. L. and Kittad, N. and Nagpurkar, S.},
+  title   = {Vision transformer-enabled chest {CT} analysis for enhanced tuberculosis diagnosis in clinical settings},
+  journal = {Indian J. Tuberc.},
+  volume  = {72},
+  number  = {Suppl. 3},
+  pages   = {S11--S17},
+  year    = {2025},
+  doi     = {10.1016/j.ijtb.2025.10.003}
+}
+
+@article{lan2026,
+  author  = {Lan, H. and Liu, X. and Wang, L. and others},
+  title   = {Evaluation of pulmonary tuberculosis using ultra-low-dose computed tomography based on artificial intelligence iterative reconstruction},
+  journal = {J. Thorac. Dis.},
+  volume  = {18},
+  number  = {11},
+  pages   = {1217},
+  year    = {2026},
+  doi     = {10.21037/jtd-2026-2121}
+}
+
+@article{nunes2025,
+  author  = {Nunes, A. G. and Rodrigues, M. C. and Carneiro, C. and Costa, A. C.},
+  title   = {Pulmonary cavitary lesions: a captivating visual review},
+  journal = {J. Thorac. Dis.},
+  volume  = {17},
+  number  = {8},
+  pages   = {6296--6308},
+  year    = {2025},
+  doi     = {10.21037/jtd-2025-235}
+}
+
+@article{chen2025,
+  author  = {Chen, Q. and Zou, L. and Tang, X. and others},
+  title   = {Treatment outcomes in cavitary multidrug-resistant/rifampicin-resistant tuberculosis and risk factors for cavity closure: a retrospective cohort study in {Southwest China}},
+  journal = {Sci. Rep.},
+  volume  = {15},
+  pages   = {21302},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-06080-z}
+}
+
+@article{mettler2008,
+  author  = {Mettler, Jr., F. A. and Huda, W. and Yoshizumi, T. T. and Mahesh, M.},
+  title   = {Effective doses in radiology and diagnostic nuclear medicine: a catalog},
+  journal = {Radiology},
+  volume  = {248},
+  number  = {1},
+  pages   = {254--263},
+  year    = {2008}
+}
+
+@article{li2025mycoses,
+  author  = {Li, Y. and Huang, F. and Chen, D. and others},
+  title   = {Deep learning models for {CT} segmentation of invasive pulmonary aspergillosis, mucormycosis, bacterial pneumonia and tuberculosis: a multicentre study},
+  journal = {Mycoses},
+  volume  = {68},
+  number  = {7},
+  pages   = {e70084},
+  year    = {2025},
+  doi     = {10.1111/myc.70084}
+}
+
+% ---------------- Data -------------------------------------------------
+@article{rosenthal2017,
+  author  = {Rosenthal, A. and others},
+  title   = {The {TB} {Portals}: an open-access, web-based platform for global drug-resistant-tuberculosis data sharing and analysis},
+  journal = {J. Clin. Microbiol.},
+  volume  = {55},
+  number  = {11},
+  pages   = {3267--3282},
+  year    = {2017}
+}
+
+@article{bui2023,
+  author  = {Bui, V. C. B. and Yaniv, Z. and Harris, M. and others},
+  title   = {Combining radiological and genomic {TB} {Portals} data for drug resistance analysis},
+  journal = {IEEE Access},
+  volume  = {11},
+  pages   = {84228--84240},
+  year    = {2023},
+  doi     = {10.1109/ACCESS.2023.3298750}
+}
+
+@article{armato2011,
+  author  = {Armato III, S. G. and others},
+  title   = {The {Lung Image Database Consortium} ({LIDC}) and {Image Database Resource Initiative} ({IDRI}): a completed reference database of lung nodules on {CT} scans},
+  journal = {Med. Phys.},
+  volume  = {38},
+  number  = {2},
+  pages   = {915--931},
+  year    = {2011}
+}
+
+% ---------------- X-ray -> CT reconstruction --------------------------
+@inproceedings{ying2019,
+  author    = {Ying, X. and Guo, H. and Ma, K. and Wu, J. and Weng, Z. and Zheng, Y.},
+  title     = {{X2CT-GAN}: reconstructing {CT} from biplanar {X}-rays with generative adversarial networks},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages     = {10619--10628},
+  year      = {2019}
+}
+
+@inproceedings{kyung2023perx2ct,
+  author    = {Kyung, D. and Jo, K. and Choo, J. and Lee, J. and Choi, E.},
+  title     = {Perspective projection-based {3D} {CT} reconstruction from biplanar {X}-rays},
+  booktitle = {Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP)},
+  year      = {2023},
+  doi       = {10.1109/ICASSP49357.2023.10096296}
+}
+
+@article{wang2026xrecon,
+  author  = {Wang, Y. and Wang, K. and Zhuo, Y. and Shi, W. and Wang, S. and Shan, F. and Liu, L.},
+  title   = {{X-Recon}: learning-based patient-specific high-resolution {CT} reconstruction from orthogonal {X}-ray images},
+  journal = {Neurocomputing},
+  volume  = {670},
+  pages   = {132437},
+  year    = {2026},
+  doi     = {10.1016/j.neucom.2025.132437}
+}
+
+@inproceedings{liu2024diffux2ct,
+  author    = {Liu, X. and others},
+  title     = {{DiffuX2CT}: diffusion learning to reconstruct {CT} images from biplanar {X}-rays},
+  booktitle = {Proc. Eur. Conf. Comput. Vis. (ECCV)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-72775-7_26}
+}
+
+@article{xie2026dvg,
+  author  = {Xie, X. and Liu, J. and Fan, H. and Han, Z. and Tang, Y. and Qu, L.},
+  title   = {{DVG-Diffusion}: dual-view guided diffusion model for {CT} reconstruction from {X}-rays},
+  journal = {IEEE Trans. Image Process.},
+  year    = {2026}
+}
+
+@misc{rath2026axon,
+  author       = {Rath, M. and others},
+  title        = {Conditional diffusion for {3D} {CT} volume reconstruction from {2D} {X}-rays},
+  howpublished = {arXiv:2603.26509},
+  year         = {2026}
+}
+
+@inproceedings{lewis2021,
+  author    = {Lewis, A. and Mahmoodi, E. and Zhou, Y. and Coffee, M. and Sizikova, E.},
+  title     = {Improving tuberculosis ({TB}) prediction using synthetically generated computed tomography ({CT}) images},
+  booktitle = {Proc. IEEE/CVF Int. Conf. Comput. Vis. Workshops (ICCVW)},
+  pages     = {3265--3273},
+  year      = {2021},
+  doi       = {10.1109/ICCVW54120.2021.00365}
+}
+
+@article{dewilde2025,
+  author  = {De Wilde, D. and Zanier, O. and Da Mutten, R. and others},
+  title   = {Strategies for generating synthetic computed tomography-like imaging from radiographs: a scoping review},
+  journal = {Med. Image Anal.},
+  volume  = {101},
+  pages   = {103454},
+  year    = {2025},
+  doi     = {10.1016/j.media.2025.103454}
+}
+
+@article{alakmeh2025,
+  author  = {Alakmeh, A. and Zanier, O. and Bottini, M. and others},
+  title   = {Generation of synthetic tomographic images from biplanar {X}-ray: a narrative review of history, methods, and the state of the art},
+  journal = {J. Neurosurg. Sci.},
+  volume  = {69},
+  number  = {4},
+  pages   = {350--361},
+  year    = {2025},
+  doi     = {10.23736/S0390-5616.25.06506-3}
+}
+
+@article{pan2026x2shape,
+  author  = {Pan, Z. and Zhou, H. and Ren, Q. and others},
+  title   = {{X2Shape}: {CT}-free {3D} multi-organ reconstruction with biplanar {X}-rays},
+  journal = {Med. Image Anal.},
+  volume  = {112},
+  pages   = {104085},
+  year    = {2026},
+  doi     = {10.1016/j.media.2026.104085}
+}
+
+@article{zanier2026,
+  author  = {Zanier, O. and Ryu, S. and Da Mutten, R. and others},
+  title   = {{TomoRay} cranial: synthesis of cranial {CT} imaging from biplanar radiographs using a generative adversarial network},
+  journal = {Eur. Radiol.},
+  volume  = {36},
+  number  = {6},
+  pages   = {4873--4887},
+  year    = {2026},
+  doi     = {10.1007/s00330-025-12253-1}
+}
+
+@article{bottini2025,
+  author  = {Bottini, M. and Zanier, O. and Da Mutten, R. and others},
+  title   = {Generation of synthetic {CT}-like imaging of the spine from biplanar radiographs: comparison of different deep learning architectures},
+  journal = {Neurosurg. Focus},
+  volume  = {59},
+  number  = {1},
+  pages   = {E13},
+  year    = {2025},
+  doi     = {10.3171/2025.4.FOCUS25170}
+}
+
+@inproceedings{peng2021xraysyn,
+  author    = {Peng, C. and Liao, H. and Wong, G. and Luo, J. and Zhou, S. K. and Chellappa, R.},
+  title     = {{XraySyn}: realistic view synthesis from a single radiograph through {CT} priors},
+  booktitle = {Proc. AAAI Conf. Artif. Intell.},
+  volume    = {35},
+  number    = {1},
+  pages     = {436--444},
+  year      = {2021},
+  doi       = {10.1609/aaai.v35i1.16120}
+}
+
+% ---------------- Generative models, sim-to-real ----------------------
+@inproceedings{ho2020ddpm,
+  author    = {Ho, J. and Jain, A. and Abbeel, P.},
+  title     = {Denoising diffusion probabilistic models},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {33},
+  pages     = {6840--6851},
+  year      = {2020}
+}
+
+@inproceedings{rombach2022ldm,
+  author    = {Rombach, R. and Blattmann, A. and Lorenz, D. and Esser, P. and Ommer, B.},
+  title     = {High-resolution image synthesis with latent diffusion models},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages     = {10684--10695},
+  year      = {2022}
+}
+
+@article{kazerouni2023,
+  author  = {Kazerouni, A. and Aghdam, E. K. and Heidari, M. and others},
+  title   = {Diffusion models in medical imaging: a comprehensive survey},
+  journal = {Med. Image Anal.},
+  volume  = {88},
+  pages   = {102846},
+  year    = {2023},
+  doi     = {10.1016/j.media.2023.102846}
+}
+
+@article{khader2023,
+  author  = {Khader, F. and M{\"u}ller-Franzes, G. and Tayebi Arasteh, S. and others},
+  title   = {Denoising diffusion probabilistic models for {3D} medical image generation},
+  journal = {Sci. Rep.},
+  volume  = {13},
+  pages   = {7303},
+  year    = {2023},
+  doi     = {10.1038/s41598-023-34341-2}
+}
+
+@article{dayarathna2024,
+  author  = {Dayarathna, S. and Islam, K. T. and Uribe, S. and others},
+  title   = {Deep learning based synthesis of {MRI}, {CT} and {PET}: review and analysis},
+  journal = {Med. Image Anal.},
+  volume  = {92},
+  pages   = {103046},
+  year    = {2024},
+  doi     = {10.1016/j.media.2023.103046}
+}
+
+@article{gao2023synthex,
+  author  = {Gao, C. and Killeen, B. D. and Hu, Y. and Grupp, R. B. and Taylor, R. H. and Armand, M. and Unberath, M.},
+  title   = {Synthetic data accelerates the development of generalizable learning-based algorithms for {X}-ray image analysis},
+  journal = {Nat. Mach. Intell.},
+  volume  = {5},
+  pages   = {294--308},
+  year    = {2023},
+  doi     = {10.1038/s42256-023-00629-1}
+}
+
+@inproceedings{park2020cut,
+  author    = {Park, T. and Efros, A. A. and Zhang, R. and Zhu, J.-Y.},
+  title     = {Contrastive learning for unpaired image-to-image translation},
+  booktitle = {Proc. Eur. Conf. Comput. Vis. (ECCV)},
+  year      = {2020}
+}
+
+% ---------------- Segmentation, metrics -------------------------------
+@article{hofmanninger2020,
+  author  = {Hofmanninger, J. and Prayer, F. and Pan, J. and R{\"o}hrich, S. and Prosch, H. and Langs, G.},
+  title   = {Automatic lung segmentation in routine imaging is primarily a data diversity problem, not a methodology problem},
+  journal = {Eur. Radiol. Exp.},
+  volume  = {4},
+  pages   = {50},
+  year    = {2020}
+}
+
+
+@article{wang2004ssim,
+  author  = {Wang, Z. and Bovik, A. C. and Sheikh, H. R. and Simoncelli, E. P.},
+  title   = {Image quality assessment: from error visibility to structural similarity},
+  journal = {IEEE Trans. Image Process.},
+  volume  = {13},
+  number  = {4},
+  pages   = {600--612},
+  year    = {2004}
+}
+
+@inproceedings{unberath2018deepdrr,
+  author    = {Unberath, M. and Zaech, J.-N. and Lee, S. C. and Bier, B. and Fotouhi, J. and Armand, M. and Navab, N.},
+  title     = {{DeepDRR} -- a catalyst for machine learning in fluoroscopy-guided procedures},
+  booktitle = {Proc. Med. Image Comput. Comput. Assist. Interv. (MICCAI)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {11073},
+  pages     = {98--106},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-030-00937-3_12}
+}
+
+@misc{zhang2024duolift,
+  author       = {Zhang, Z. and Ying, Y.},
+  title        = {{DuoLift-GAN}: reconstructing {CT} from single-view and biplanar {X}-rays with generative adversarial networks},
+  howpublished = {arXiv:2411.07941},
+  year         = {2024}
+}
+
+@article{tan2024deeppulmo,
+  author  = {Tan, Z. and Madzin, H. and Norafida, B. and ChongShuang, Y. and Sun, W. and Nie, T. and Cai, F.},
+  title   = {{DeepPulmoTB}: a benchmark dataset for multi-task learning of tuberculosis lesions in lung computerized tomography ({CT})},
+  journal = {Heliyon},
+  volume  = {10},
+  pages   = {e25490},
+  year    = {2024},
+  doi     = {10.1016/j.heliyon.2024.e25490}
+}
+
+@article{tan2024swinunelcst,
+  author  = {Tan, Z. and Madzin, H. and Norafida, B. and Rahmat, R. W. O. K. and Khalid, F. and Sulaiman, P. S.},
+  title   = {{SwinUNeLCsT}: global--local spatial representation learning with hybrid {CNN}--transformer for efficient tuberculosis lung cavity weakly supervised semantic segmentation},
+  journal = {J. King Saud Univ. Comput. Inf. Sci.},
+  volume  = {36},
+  pages   = {102012},
+  year    = {2024},
+  doi     = {10.1016/j.jksuci.2024.102012}
+}
+
+@inproceedings{bhavani2024gradcam,
+  author    = {Bhavani, P. and Chithra, P. L.},
+  title     = {{3D} {Grad-CAM} in lung cancer images using deep learning techniques},
+  booktitle = {Proc. IACIDS 2023},
+  publisher = {EAI},
+  year      = {2024},
+  doi       = {10.4108/eai.23-11-2023.2343226}
+}
+
+@inproceedings{zhang2018lpips,
+  author    = {Zhang, R. and Isola, P. and Efros, A. A. and Shechtman, E. and Wang, O.},
+  title     = {The unreasonable effectiveness of deep features as a perceptual metric},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages     = {586--595},
+  year      = {2018}
+}

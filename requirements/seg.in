@@ -1,0 +1,12 @@
+# Segmentation environment (Python 3.10). Versions = the environment of the paper (Section IV-D).
+# Locked in seg.lock (CUDA) and seg-cpu.lock (CPU only) with scripts/lock_requirements.sh.
+torch==2.7.1
+TotalSegmentator==2.18.0
+nnunetv2==2.8.1
+scikit-learn==1.7.2
+numpy==1.26.4
+scipy==1.15.3
+simpleitk==2.5.2
+pandas
+pyyaml
+lungmask==0.2.20

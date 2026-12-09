@@ -1,0 +1,14 @@
+# Tiny configuration for scripts/smoke_test.sh (synthetic phantoms). Not for real use.
+inherit: ../segmentation.yaml
+
+anatomy:
+  backend: dir
+  device: cpu
+
+cavity:
+  min_voxels: 8
+
+search:
+  halo_iterations: [2, 3]
+  diaphragm_mm: [24]
+  split_lobes: [false]

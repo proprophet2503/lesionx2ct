@@ -1,0 +1,27 @@
+# Tiny configuration for scripts/smoke_test.sh: synthetic data, random weights, CPU. Not for real use.
+inherit: ../reconstruction.yaml
+
+model:
+  input_size: 32
+  latent_size: 8
+  timesteps: 4
+  projector: torch
+  coarse_unet: {dim: 8, dim_mults: [1, 2]}
+  fine_unet: {dim: 8, dim_mults: [1, 2]}
+  vqgan: {n_hiddens: 8, num_groups: 8, n_codes: 64}
+
+data:
+  cube_mm: 160
+
+training:
+  steps: 6
+  save_every: 3
+  resume_every: 0
+  ema_start: 2
+  ema_every: 1
+  weight_guard: 2
+  num_workers: 0
+
+selection:
+  lpips: false
+  limit: 2

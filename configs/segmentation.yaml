@@ -1,0 +1,51 @@
+# Segmentation (final "hybrid" configuration of the paper, Section III-E).
+# Override any key on the command line with --set key.sub=value.
+
+working_spacing_mm: 1.25     # isotropic grid of the annotated CTs; other CTs are resampled to it
+
+lung:
+  backend: lungmask          # lungmask (LungMask R231) | threshold; a case folder's lung.nii.gz takes precedence
+
+anatomy:
+  backend: totalsegmentator  # totalsegmentator | dir (existing masks) | none (no anatomy, tests only)
+  device: gpu                # TotalSegmentator device: gpu | cpu
+
+core:                        # stage 1: dense core
+  hu_min: -500               # -500 < HU <= 200
+  hu_max: 200
+  hessian_sigmas_mm: [2.0, 3.0]
+  line_threshold: 40         # remove tubular voxels: line > 40 and line > 1.5 dot
+  line_over_dot: 1.5
+  min_voxels: 30
+
+cavity:                      # label 2, fixed rules (v4 bronchus variant)
+  lesion_hu: -600            # lesion mask that encloses cavities: core grown 3 voxels into HU > -600
+  lesion_iterations: 3
+  lumen_hu: -850
+  min_voxels: 26             # about 0.05 mL at 1.25 mm
+  wall_min: 0.35             # solid share of the 0-2 voxel ring
+  open_max: 0.5              # share of the lumen connected to open aerated lung
+  elong_max: 4.0
+  bronchus_test: true        # elongated lumens are rejected only if they touch the airway tree
+  airway_dilation: 2
+  open_lung_hu: -650
+  open_lung_erode: 2
+  open_lung_min_voxels: 100000
+  rim_iterations: 1
+  rim_hu: -600
+
+lesion:                      # label 1, used when search.enabled is false (these are the values the search selected)
+  halo_hu: -550
+  halo_iterations: 3
+  diaphragm_mm: 24
+  split_lobes: false
+
+search:                      # nested leave-one-case-out over these stage-2 settings (paper)
+  enabled: true
+  halo_hu: [-550]
+  halo_iterations: [2, 3, 4]
+  diaphragm_mm: [16, 24]
+  split_lobes: [false, true]
+
+evaluation:
+  min_cavity_ml: 0.05        # cavities smaller than this are not counted as objects

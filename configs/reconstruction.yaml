@@ -1,0 +1,79 @@
+# Reconstruction: every value is the one used in the paper (Table "Training recipe" and Section III).
+# Override any key on the command line with --set key.sub=value (scripts/train_reconstruction.sh passes them on).
+
+model:
+  input_size: 128            # CT grid of the model (128^3, 2.5 mm for the 320 mm cube)
+  latent_size: 32            # VQGAN latent grid (downsampling 4)
+  latent_channels: 8
+  timesteps: 100             # T, cosine beta schedule, the U-Net predicts z_0
+  projector: auto            # dvg = CUDA projector of DVG-Diffusion (paper); torch = CPU stand-in for tests only
+  coarse_unet:               # G_z of DVG-Diffusion
+    dim: 64
+    dim_mults: [1, 2, 4, 8]
+  fine_unet:                 # g_theta of DVG-Diffusion, input = (c_dual, c_45, z_t)
+    dim: 128
+    dim_mults: [1, 2, 4, 8]
+  vqgan:                     # CT VQGAN and the two view encoders (frozen, from DVG_Diffusion.pt)
+    n_hiddens: 16
+    downsample: [4, 4, 4]
+    image_channels: 1
+    embedding_dim: 8
+    n_codes: 16384
+    norm_type: group
+    padding_type: replicate
+    num_groups: 32
+
+data:
+  flip_axes: [0]             # stored cube -> model orientation of the pretrained LIDC-IDRI models
+  mirror_p: 0.5              # left-right mirror of CT and lung mask during training
+  cube_mm: 320               # physical side of the stored cube (sets the voxel size of written NIfTI files)
+
+training:
+  steps: 40000
+  batch_size: 2
+  lr: 5.0e-5
+  lr_min: 1.0e-10            # cosine decay to (almost) zero over the run
+  lr_period: null            # null = steps
+  grad_clip: 1.0
+  ema_decay: 0.995
+  ema_every: 10
+  ema_start: 2000            # before this step the EMA copy follows the weights
+  save_every: 5000           # 8 checkpoints per run
+  resume_every: 1000
+  spike_guard: 20            # skip a step whose loss exceeds 20x the running median
+  grad_guard: 10             # skip a step whose gradient norm exceeds 10x the running median
+  weight_guard: 100          # weight check (and rollback) every 100 steps
+  strict_fp32: true
+  num_workers: 6
+
+selection:
+  sampling_seed: 0
+  lpips: true
+  limit: null                # use only the first N selection subjects (null = all, paper: 27)
+
+variants:
+  lite:                      # LesionX2CT-Lite: lesion-weighted latent loss only, pretrained coarse U-Net at step t
+    alpha: 5.0
+    coarse_t0: false
+    lesion_head: false
+    lambda_seg: 0.0
+    lambda_proj: 0.0
+    dense_hu: -600
+  lesionx2ct:                # full model: coarse U-Net retrained at t = 0, then the fine stage with all terms
+    alpha: 5.0
+    coarse_t0: true
+    lesion_head: true
+    head_groups: 8
+    head_bias: -2.0
+    lambda_seg: 0.05
+    lambda_proj: 0.005
+    proj_slab: 8             # latent slices (32 CT slices)
+    proj_margin: 2           # latent slices of context on each side
+    dense_hu: -600
+  baseline:                  # plain fine-tuning (as E2 in the paper, which however started from non-EMA weights)
+    alpha: 0.0
+    coarse_t0: false
+    lesion_head: false
+    lambda_seg: 0.0
+    lambda_proj: 0.0
+    dense_hu: -600

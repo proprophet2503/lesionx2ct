@@ -45,6 +45,7 @@
 | Settings of the paper | [`configs/reconstruction.yaml`](configs/reconstruction.yaml) and [`configs/segmentation.yaml`](configs/segmentation.yaml) |
 | End-to-end check on synthetic data (CPU, under a minute) | [`scripts/smoke_test.sh`](scripts/smoke_test.sh) |
 | Third-party code, weights and licences | [`THIRD_PARTY.md`](THIRD_PARTY.md) |
+| Web annotation tool (CT viewer and lesion/cavity mask editor, login required) | [cut-complete-stuart-pill.trycloudflare.com](https://cut-complete-stuart-pill.trycloudflare.com) |
 
 <p align="center"><img src="assets/fig_workflow.svg" alt="LesionX2CT pipeline: biplanar radiographs are encoded and denoised into a CT latent that is decoded to a CT volume, and the segmentation turns a CT into a 3D label map" width="960"></p>
 <p align="center"><sub>The LesionX2CT pipeline. Orange boxes are trained, boxes with a snowflake are frozen pretrained modules. Dashed purple: training-only lesion supervision derived from the CT. All images are schematic.</sub></p>
@@ -169,6 +170,8 @@ SEG_DATA/<case>/
 ```
 
 The paper used 18 TB Portals CTs annotated by the authors and checked by two radiologists (lesion volume 30 to 835 mL per case, 16 cases with cavities, 204 cavities of at least 0.05 mL). Lesions include foci and consolidation, cavities are the air lumens. At least 3 cases are needed.
+
+The masks were drawn in our web annotation tool ([cut-complete-stuart-pill.trycloudflare.com](https://cut-complete-stuart-pill.trycloudflare.com)), which shows each CT in axial, coronal and sagittal views with a 3D surface and lets annotators correct a pre-annotation voxel by voxel. Access requires an account; contact the authors for credentials. The address is a temporary tunnel and may change.
 
 ## 4. Quick start: three commands
 

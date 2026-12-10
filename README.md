@@ -48,7 +48,7 @@
 | Web annotation tool (CT viewer and lesion/cavity mask editor, login required) | [cut-complete-stuart-pill.trycloudflare.com](https://cut-complete-stuart-pill.trycloudflare.com) |
 
 <p align="center"><img src="assets/fig_workflow.svg" alt="LesionX2CT pipeline: biplanar radiographs are encoded and denoised into a CT latent that is decoded to a CT volume, and the segmentation turns a CT into a 3D label map" width="960"></p>
-<p align="center"><sub>The LesionX2CT pipeline. Orange boxes are trained, boxes with a snowflake are frozen pretrained modules. Dashed purple: training-only lesion supervision derived from the CT. All images are schematic.</sub></p>
+<p align="center"><sub>The LesionX2CT pipeline. Orange boxes are trained, boxes with a snowflake are frozen pretrained modules. Dashed purple: training-only lesion supervision derived from the CT. Thumbnails show real data from the paper.</sub></p>
 
 ---
 
@@ -107,8 +107,8 @@ The segmentation labels a chest CT without a learned lesion segmenter. Lesions a
 - **Lesion branch.** The lung mask is repaired (closing over 5 slices along z, per-slice hole filling, 2 dilations). A dense core is taken as −500 < HU ≤ 200 inside the lung, line-like structures are removed with a multiscale Hessian filter (σ = 2 and 3 mm), and components below 30 voxels are dropped. The core grows by 3 dilations into voxels above −550 HU (ground-glass halo). Anatomical exclusion removes voxels within 3 voxels of the lung border, within 24 mm of liver, spleen or stomach (diaphragm rule), artery and vein voxels outside the dense core (soft vessel rule) and airway walls. A gradient-boosting classifier scores each connected component from 13 features (log volume, mean HU, fraction above −300 HU, vessel and protected-core fractions, upper- and lower-lobe fractions, fraction within 5 mm of the pleura, normalized z and y position, elongation, distances to the diaphragm and to the nearest cavity). Components with a probability below τ = 0.3 are removed, those within 2 mm of a cavity are always kept.
 - **Cavity branch.** Lumen candidates are voxels below −850 HU enclosed by the halo-grown lesion within an axial slice, with at least 26 voxels per 3D component. A candidate is a cavity if its wall score w<sub>12</sub> is at least 0.35, at most half of it connects to aerated lung, it does not touch the top slice and it is not elongated (ratio ≤ 4). An elongated lumen is still accepted if it does not touch a TotalSegmentator airway (bronchus test). Each accepted lumen grows by one voxel into voxels below −600 HU and is written last, overwriting label 1.
 
-<p align="center"><img src="assets/fig_seg.svg" alt="Lesion and cavity segmentation, final hybrid configuration" width="960"></p>
-<p align="center"><sub>Lesion and cavity segmentation (final hybrid configuration). Only the component filter (orange) is trained, separately in each leave-one-case-out fold.</sub></p>
+<p align="center"><img src="assets/fig_seg.svg" alt="Lesion and cavity segmentation, proposed pipeline" width="960"></p>
+<p align="center"><sub>Lesion and cavity segmentation (proposed pipeline). TotalSegmentator anatomy (blue arrows) drives anatomical exclusion, the component filter's features and the bronchus test. Only the component filter (orange) is trained, separately in each leave-one-case-out fold.</sub></p>
 
 ### 1.3 How the two parts connect
 
@@ -253,12 +253,13 @@ These numbers only show that the code runs. The reconstruction in the smoke test
 
 All numbers are copied from the paper. They come from the TB Portals data, which this repository does not contain. **The reconstruction was evaluated with DRR inputs only**, and **the segmentation was evaluated by nested leave-one-case-out (LOCO) on 18 annotated CTs**. The two parts were never evaluated together.
 
-**Reconstruction on val-169** (169 subjects). B0: pretrained DVG-Diffusion. E2: fine-tuned with the plain loss. MAE in HU. Dice, recall and ratio refer to the dense area (lung, HU > −600), ratio = predicted / true dense volume (1 is ideal). Lite and LesionX2CT: mean of 3 training seeds × 3 sampling seeds.
+**Reconstruction on val-169** (169 subjects). B0: pretrained DVG-Diffusion. E2: fine-tuned with the plain loss. MAE in HU. Dice, recall and ratio refer to the dense area (lung, HU > −600), ratio = predicted / true dense volume (1 is ideal). Lite and LesionX2CT (α = 5): mean of 3 training seeds × 3 sampling seeds; Lite α = 2: one training seed.
 
 | Method | SSIM ↑ | MAE ↓ | MAE<sub>lung</sub> ↓ | LPIPS ↓ | Dice ↑ | Rec. ↑ | Ratio |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | B0 | 0.504 | 174.3 | 129.0 | 0.176 | 0.366 | 0.385 | 1.04 |
 | E2 | 0.556 | 149.5 | 127.2 | 0.146 | 0.393 | 0.410 | 1.06 |
+| Lite, α = 2 | 0.557 | 149.7 | 128.2 | **0.145** | 0.395 | 0.424 | 1.11 |
 | Lite (ours) | 0.555 | 150.0 | 129.2 | **0.145** | 0.397 | **0.433** | 1.16 |
 | LesionX2CT | **0.564** | **147.0** | **122.7** | 0.149 | **0.399** | 0.431 | 1.13 |
 
@@ -275,35 +276,46 @@ All numbers are copied from the paper. They come from the TB Portals data, which
 
 The pre-specified hypothesis H1 (dense-area Dice gain of +0.03) is not met: the gain of LesionX2CT is significant (p = 1.1 × 10<sup>−8</sup>) but 0.006. Retraining the coarse stage at t = 0 lowers its latent error on the selection subjects from 1.18 to 0.74 and raises the SSIM of the synthesized 45° view from 0.802 to 0.851. Selected checkpoints: Lite 30k, 25k and 35k, LesionX2CT 25k, 35k and 35k steps for seeds 0, 1 and 2.
 
-**Segmentation, mean lesion Dice on the 18 annotated CTs** (nested LOCO, filter seed 0): all cases, earlier annotation round (n = 5) and current round (n = 13). Up/down: cases better/worse than v3c, two-sided sign test. Exclusion rules: diaphragm 8 mm, hard vessel mask, airway walls. Hybrid: v4b lesions with v4 cavities (the configuration in this repository).
+<p align="center"><img src="assets/fig_qual.png" alt="Qualitative reconstruction slices and absolute error maps for low, middle, and high lesion burden subjects" width="960"></p>
+<p align="center"><sub>Axial slices (left, lung window −1350 to 150 HU) and absolute error maps (right, 0 to 400 HU) of three val-169 subjects with low, middle and high lesion burden. Yellow: volume dense-area Dice. White: slice lung MAE (HU).</sub></p>
+
+<p align="center"><img src="assets/fig_ckpt.svg" alt="Checkpoint scores on the 27 selection subjects across training steps" width="960"></p>
+<p align="center"><sub>Checkpoint scores on the 27 selection subjects (sampling seed 0). Thin lines: training seeds. Thick: mean. Dashed: E2 at its selected checkpoint.</sub></p>
+
+**Segmentation, mean lesion Dice on the 18 annotated CTs** (nested LOCO, filter seed 0): all cases, earlier annotation round (n = 5) and current round (n = 13). Up/down: cases better/worse than the rule-only baseline, two-sided sign test. Anatomical exclusion: diaphragm 8 mm, hard vessel mask, airway walls.
 
 | Method | All | Earlier | Current | Up/down (p) |
 |---|---:|---:|---:|---:|
-| v3c (previous) | 0.457 | 0.700 | 0.363 | – |
-| + exclusion rules | 0.489 | 0.705 | 0.405 | 12/6 (0.24) |
-| + soft vessels, filter (v4) | 0.530 | 0.744 | 0.448 | 14/4 (0.031) |
-| + halo, diaphragm (v4b) | **0.559** | 0.755 | **0.484** | 16/2 (0.001) |
-| Hybrid (final) | 0.558 | **0.762** | 0.480 | 15/3 (0.008) |
+| Rule-only baseline | 0.457 | 0.700 | 0.363 | – |
+| + Anatomical exclusion | 0.489 | 0.705 | 0.405 | 12/6 (0.24) |
+| + Soft vessels & filter | 0.530 | 0.744 | 0.448 | 14/4 (0.031) |
+| + Tuned halo & diaphragm | **0.559** | 0.755 | **0.484** | 16/2 (0.001) |
+| Proposed pipeline | 0.558 | **0.762** | 0.480 | 15/3 (0.008) |
 
-**Comparison on the 15 cases not used to design v3c.** Cavity Dice over the 13 of them with cavities, threshold methods have no cavity label. The hybrid was tuned by nested LOCO on all 18 cases.
+<p align="center"><img src="assets/fig_seg_vis.png" alt="3D and multi-planar lesion and cavity segmentation visualization for two annotated CTs" width="960"></p>
+<p align="center"><sub>Lesion (red) and cavity (blue) labels of two annotated CTs: (a) earlier-round case (lesion Dice 0.85) and (b) current-round case near the median (lesion Dice 0.64). Out-of-fold predictions (filter seed 0).</sub></p>
 
-| Method (15 cases) | Lesion Dice | Cavity Dice |
-|---|---:|---:|
-| HAA (−600 to −250 HU) | 0.136 | – |
-| Opacity (−600 to 200 HU) | 0.267 | – |
-| PHO (HU > −200) | 0.313 | – |
-| v1 (first pre-annotation) | 0.315 | 0.337 |
-| Tuned HU threshold | 0.378 | – |
-| v3c (previous pipeline) | 0.441 | **0.510** |
-| Hybrid (final) | **0.563** | 0.506 |
+**Comparison with segmentation baselines on the 18 annotated CTs.** Dice, sensitivity and precision of label > 0. Cavity Dice over the 16 cases with cavities (–: no cavity label). Proposed pipeline: mean over filter seeds 0 to 2.
+
+| Method | Dice | Sens. | Prec. | Cav. Dice |
+|---|---:|---:|---:|---:|
+| HAA (−600 to −250 HU) | 0.152 | 0.285 | 0.129 | – |
+| Opacity (−600 to 200 HU) | 0.296 | **0.784** | 0.207 | – |
+| PHO (HU > −200) | 0.335 | 0.453 | 0.330 | – |
+| TotalSegmentator nodules | 0.153 | 0.094 | **0.613** | – |
+| AE+HU-MIL pre-annotation | 0.338 | 0.286 | 0.595 | 0.370 |
+| Coarse zone-gated core | 0.214 | 0.189 | 0.356 | 0.000 |
+| Tuned HU threshold | 0.402 | 0.713 | 0.329 | – |
+| Rule-only baseline | 0.457 | 0.767 | 0.367 | 0.495 |
+| Proposed pipeline | **0.558** | 0.664 | 0.527 | **0.496** |
 
 **Cavity segmentation on the 16 cases with cavities.** Sens.: share of the 204 ground-truth cavities (≥ 0.05 mL) that are detected (count). Prec.: share of predicted cavities that are correct. Patients: patients with at least one detected cavity.
 
 | Method | Dice | Sens. | Prec. | Patients |
 |---|---:|---:|---:|---:|
-| v3c | 0.495 | 0.41 (83) | 0.71 (62/87) | 12/16 |
-| v4b, LOCO-tuned | 0.474 | **0.48** (97) | 0.61 (74/122) | 12/16 |
-| Hybrid (final) | **0.496** | 0.42 (86) | 0.69 (66/95) | **13/16** |
+| Rule-only baseline | 0.495 | 0.41 (83) | 0.71 (62/87) | 12/16 |
+| Relaxed cavity rules (LOCO) | 0.474 | **0.48** (97) | 0.61 (74/122) | 12/16 |
+| Proposed pipeline | **0.496** | 0.42 (86) | 0.69 (66/95) | **13/16** |
 
 ## 7. Limitations
 
@@ -352,7 +364,7 @@ scripts/
   smoke_test.sh              end-to-end check on synthetic data
   lock_requirements.sh       regenerate the pinned requirements
 requirements/                pinned requirements (recon, seg, CUDA and CPU)
-assets/                      figures of this README (schematic, no patient images)
+assets/                      figures from the paper (architecture diagrams and results)
 THIRD_PARTY.md               third-party code, weights and their licences
 third_party/  weights/  .venv/   created by setup_env.sh, not in git
 ```
